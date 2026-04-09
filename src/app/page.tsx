@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import ProductCard from '@/components/ProductCard';
 import { Product } from '@/types';
+import { MessageCircle } from 'lucide-react';
 
 export default function Home() {
   const [products, setProducts] = useState<Product[]>([]);
@@ -29,8 +30,19 @@ export default function Home() {
       <section className="hero bg-gradient-to-b from-black to-gray-900 py-20">
         <div className="max-w-7xl mx-auto px-4 text-center">
           <h1 className="text-5xl font-bold text-neon-green glow mb-4">Welcome to Surrey Resells</h1>
-          <p className="text-xl mb-8">Discover unique items in our futuristic marketplace</p>
-          <a href="/shop" className="bg-neon-green text-black px-8 py-3 rounded-lg font-semibold hover:bg-opacity-80 transition">Shop Now</a>
+          <p className="text-xl mb-8">For any question or to buy contact surreyresells83 on Snapchat</p>
+          <div className="flex flex-col items-center gap-4">
+            <a
+              href="https://www.snapchat.com/add/surreyresells83"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-2 bg-neon-green text-black px-8 py-3 rounded-lg font-semibold hover:bg-opacity-80 transition"
+            >
+              <MessageCircle size={20} />
+              Add surreyresells83
+            </a>
+            <a href="/shop" className="bg-gray-700 text-white px-8 py-3 rounded-lg font-semibold hover:bg-gray-600 transition">Shop Now</a>
+          </div>
         </div>
       </section>
       <section className="featured py-16">
