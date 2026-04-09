@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from 'react';
 import { useParams } from 'next/navigation';
-import Image from 'next/image';
 import { Product } from '@/types';
 import { MessageCircle } from 'lucide-react';
 
@@ -56,12 +55,10 @@ export default function ProductDetail() {
           <div>
             {product.images && product.images.length > 0 ? (
               product.images.map((img, idx) => (
-                <Image
+                <img
                   key={idx}
                   src={img}
                   alt={product.name}
-                  width={500}
-                  height={500}
                   className="rounded-lg mb-4 w-full object-cover"
                 />
               ))

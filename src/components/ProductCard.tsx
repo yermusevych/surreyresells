@@ -1,7 +1,6 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import Image from 'next/image';
 import Link from 'next/link';
 import { Product } from '@/types';
 
@@ -16,7 +15,11 @@ export default function ProductCard({ product }: Props) {
       className="bg-gray-900/50 backdrop-blur-sm border border-neon-green/20 rounded-lg overflow-hidden"
     >
       <div className="relative h-48">
-        <Image src={product.images[0] || 'https://via.placeholder.com/500'} alt={product.name} fill className="object-cover" />
+        <img
+          src={product.images[0] || 'https://via.placeholder.com/500'}
+          alt={product.name}
+          className="h-full w-full object-cover"
+        />
       </div>
       <div className="p-4">
         <h3 className="text-lg font-semibold text-neon-green">{product.name}</h3>
