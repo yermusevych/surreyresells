@@ -5,6 +5,7 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { Product } from '@/types';
+import { useToast } from './useToast';
 
 const schema = z.object({
   name: z.string().min(1),
@@ -27,6 +28,7 @@ interface EditProductFormProps {
 
 export default function EditProductForm({ product, onUpdated, onCancel }: EditProductFormProps) {
   const [submitting, setSubmitting] = useState(false);
+  const { showToast, ToastPortal } = useToast();
   const { register, handleSubmit, reset, formState: { errors } } = useForm<FormData>({
     resolver: zodResolver(schema),
     defaultValues: {
@@ -68,15 +70,17 @@ export default function EditProductForm({ product, onUpdated, onCancel }: EditPr
         updatedAt: new Date(),
       });
       reset(data);
+      showToast('Product updated successfully!', 'success');
       onCancel();
     } catch (error) {
-      alert(`Error updating product: ${error instanceof Error ? error.message : 'Unknown error'}`);
+      showToast(`Error updating product: ${error instanceof Error ? error.message : 'Unknown error'}`, 'error');
     }
     setSubmitting(false);
   };
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="bg-gray-900/60 backdrop-blur-sm border border-neon-green/20 p-6 rounded-lg mb-8">
+    <div>
+      <form onSubmit={handleSubmit(onSubmit)} className="bg-gray-900/60 backdrop-blur-sm border border-neon-green/20 p-6 rounded-lg mb-8">
       <div className="flex items-center justify-between mb-4">
         <h2 className="text-xl font-bold text-neon-green">Edit Product</h2>
         <button type="button" onClick={onCancel} className="text-white hover:text-neon-green transition">Cancel</button>
@@ -97,5 +101,7 @@ export default function EditProductForm({ product, onUpdated, onCancel }: EditPr
       {errors.imageUrl && <p className="text-red-500">{errors.imageUrl.message}</p>}
       <button type="submit" disabled={submitting} className="bg-neon-green text-black px-6 py-2 rounded font-semibold hover:bg-opacity-80 transition">{submitting ? 'Saving...' : 'Save Changes'}</button>
     </form>
+    <ToastPortal />
+  </div>
   );
 }

@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
+import { useToast } from './useToast';
 
 const schema = z.object({
   name: z.string().min(1),
@@ -20,6 +21,7 @@ type FormData = z.infer<typeof schema>;
 
 export default function ProductForm() {
   const [submitting, setSubmitting] = useState(false);
+  const { showToast, ToastPortal } = useToast();
   const { register, handleSubmit, reset, formState: { errors } } = useForm<FormData>({
     resolver: zodResolver(schema),
   });
@@ -45,16 +47,17 @@ export default function ProductForm() {
       }
 
       reset();
-      alert('Product added!');
-      window.location.reload();
+      showToast('Product added!', 'success');
+      setTimeout(() => window.location.reload(), 1000);
     } catch (error) {
-      alert(`Error adding product: ${error instanceof Error ? error.message : 'Unknown error'}`);
+      showToast(`Error adding product: ${error instanceof Error ? error.message : 'Unknown error'}`, 'error');
     }
     setSubmitting(false);
   };
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="bg-gray-900/50 backdrop-blur-sm border border-neon-green/20 p-6 rounded-lg mb-8">
+    <div>
+      <form onSubmit={handleSubmit(onSubmit)} className="bg-gray-900/50 backdrop-blur-sm border border-neon-green/20 p-6 rounded-lg mb-8">
       <h2 className="text-xl font-bold text-neon-green mb-4">Add Product</h2>
       <input {...register('name')} placeholder="Name" className="w-full mb-4 p-3 bg-gray-800 border border-neon-green/20 rounded text-white" />
       {errors.name && <p className="text-red-500">{errors.name.message}</p>}
@@ -72,5 +75,7 @@ export default function ProductForm() {
       {errors.imageUrl && <p className="text-red-500">{errors.imageUrl.message}</p>}
       <button type="submit" disabled={submitting} className="bg-neon-green text-black px-6 py-2 rounded font-semibold hover:bg-opacity-80 transition">{submitting ? 'Adding...' : 'Add Product'}</button>
     </form>
+    <ToastPortal />
+  </div>
   );
 }

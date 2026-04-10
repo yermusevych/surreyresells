@@ -11,9 +11,24 @@ export default function AdminLogin() {
   const router = useRouter();
 
   useEffect(() => {
-    // Check if already logged in
-    if (typeof window !== 'undefined' && localStorage.getItem('admin') === 'true') {
+    if (typeof window === 'undefined') return;
+
+    const adminSession = localStorage.getItem('admin');
+    if (!adminSession) return;
+
+    if (adminSession === 'true') {
       router.push('/admin/dashboard');
+      return;
+    }
+
+    try {
+      const session = JSON.parse(adminSession);
+      if (session?.loggedIn) {
+        router.push('/admin/dashboard');
+      }
+    } catch {
+      // If storage is corrupted, clear it so login can proceed normally
+      localStorage.removeItem('admin');
     }
   }, [router]);
 

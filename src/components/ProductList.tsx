@@ -3,10 +3,12 @@
 import { useEffect, useState } from 'react';
 import { Product } from '@/types';
 import EditProductForm from '@/components/EditProductForm';
+import { useToast } from './useToast';
 
 export default function ProductList() {
   const [products, setProducts] = useState<Product[]>([]);
   const [editingProduct, setEditingProduct] = useState<Product | null>(null);
+  const { showToast, ToastPortal } = useToast();
 
   useEffect(() => {
     fetch('/api/products')
@@ -34,7 +36,7 @@ export default function ProductList() {
         setEditingProduct(null);
       }
     } catch (error) {
-      alert(`Error deleting product: ${error instanceof Error ? error.message : 'Unknown error'}`);
+      showToast(`Error deleting product: ${error instanceof Error ? error.message : 'Unknown error'}`, 'error');
     }
   };
 
@@ -72,6 +74,7 @@ export default function ProductList() {
           <p className="col-span-full text-center text-gray-400">No products yet.</p>
         )}
       </div>
+      <ToastPortal />
     </div>
   );
 }

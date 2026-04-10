@@ -4,6 +4,7 @@ import { useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import ProductForm from '@/components/ProductForm';
 import ProductList from '@/components/ProductList';
+import RequestManagement from '@/components/RequestManagement';
 
 export default function AdminDashboard() {
   const router = useRouter();
@@ -56,8 +57,20 @@ export default function AdminDashboard() {
             Logout
           </button>
         </div>
-        <ProductForm />
-        <ProductList />
+
+        <div className="space-y-12">
+          {/* Product Management */}
+          <div>
+            <h2 className="text-2xl font-bold text-neon-green mb-6">Product Management</h2>
+            <ProductForm />
+            <ProductList />
+          </div>
+
+          {/* Request Management */}
+          <div>
+            <RequestManagement />
+          </div>
+        </div>
       </div>
     </div>
   );

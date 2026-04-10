@@ -19,6 +19,7 @@ export default function Navbar() {
           <div className="flex space-x-8 items-center">
             <Link href="/" className="text-white hover:text-neon-green transition-colors duration-300">Home</Link>
             <Link href="/shop" className="text-white hover:text-neon-green transition-colors duration-300">Shop</Link>
+            <Link href="/requests" className="text-white hover:text-neon-green transition-colors duration-300">Requests</Link>
           </div>
         </div>
       </div>
