@@ -4,10 +4,12 @@ import { useEffect, useState } from 'react';
 import ProductCard from '@/components/ProductCard';
 import { Product } from '@/types';
 import { MessageCircle } from 'lucide-react';
+import { useAnalytics } from '@/hooks/useAnalytics';
 
 export default function Home() {
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
+  const { trackEvent } = useAnalytics();
 
   useEffect(() => {
     fetch('/api/products')
@@ -25,6 +27,14 @@ export default function Home() {
       });
   }, []);
 
+  const handleContactClick = () => {
+    trackEvent({
+      type: 'contact_click',
+      action: 'snapchat_contact',
+      metadata: { platform: 'snapchat', username: 'surreyresells83' }
+    });
+  };
+
   return (
     <div className="min-h-screen bg-black text-white">
       <section className="hero bg-gradient-to-b from-black to-gray-900 py-20">
@@ -36,6 +46,7 @@ export default function Home() {
               href="https://www.snapchat.com/add/surreyresells83"
               target="_blank"
               rel="noopener noreferrer"
+              onClick={handleContactClick}
               className="flex items-center gap-2 bg-neon-green text-black px-8 py-3 rounded-lg font-semibold hover:bg-opacity-80 transition"
             >
               <MessageCircle size={20} />

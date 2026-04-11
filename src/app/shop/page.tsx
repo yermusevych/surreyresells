@@ -3,11 +3,13 @@
 import { useEffect, useState } from 'react';
 import ProductCard from '@/components/ProductCard';
 import { Product } from '@/types';
+import { useAnalytics } from '@/hooks/useAnalytics';
 
 export default function Shop() {
   const [products, setProducts] = useState<Product[]>([]);
   const [search, setSearch] = useState('');
   const [filter, setFilter] = useState('');
+  const { trackEvent } = useAnalytics();
 
   useEffect(() => {
     fetch('/api/products')
@@ -23,6 +25,35 @@ export default function Shop() {
       });
   }, []);
 
+  const handleSearchChange = (value: string) => {
+    setSearch(value);
+    if (value.trim()) {
+      trackEvent({
+        type: 'search',
+        searchTerm: value.trim(),
+        metadata: {
+          filter: filter || 'none',
+          resultsCount: products.filter(p =>
+            p.name.toLowerCase().includes(value.toLowerCase()) &&
+            (filter === '' || p.condition === filter)
+          ).length
+        }
+      });
+    }
+  };
+
+  const handleFilterChange = (value: string) => {
+    setFilter(value);
+    trackEvent({
+      type: 'search',
+      action: 'filter_applied',
+      metadata: {
+        filter: value || 'all',
+        searchTerm: search || 'none'
+      }
+    });
+  };
+
   const filtered = products.filter(p =>
     p.name.toLowerCase().includes(search.toLowerCase()) &&
     (filter === '' || p.condition === filter)
@@ -37,12 +68,12 @@ export default function Shop() {
             type="text"
             placeholder="Search products..."
             value={search}
-            onChange={e => setSearch(e.target.value)}
+            onChange={e => handleSearchChange(e.target.value)}
             className="flex-1 p-3 bg-gray-800 border border-neon-green/20 rounded-lg text-white"
           />
           <select
             value={filter}
-            onChange={e => setFilter(e.target.value)}
+            onChange={e => handleFilterChange(e.target.value)}
             className="p-3 bg-gray-800 border border-neon-green/20 rounded-lg text-white"
           >
             <option value="">All Conditions</option>

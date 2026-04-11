@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
+import { useAnalytics } from '@/hooks/useAnalytics';
 
 export default function AdminLogin() {
   const [email, setEmail] = useState('');
@@ -9,6 +10,7 @@ export default function AdminLogin() {
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
   const router = useRouter();
+  const { trackEvent } = useAnalytics();
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
@@ -47,11 +49,32 @@ export default function AdminLogin() {
           deviceId: navigator.userAgent // Basic device fingerprinting
         };
         localStorage.setItem('admin', JSON.stringify(adminSession));
+
+        // Track successful admin login
+        trackEvent({
+          type: 'admin_login',
+          action: 'login_success',
+          metadata: {
+            deviceId: navigator.userAgent,
+            timestamp: new Date().toISOString()
+          }
+        });
+
         router.push('/admin/dashboard');
       } catch (err) {
         setError('Failed to save login session');
       }
     } else {
+      // Track failed login attempt
+      trackEvent({
+        type: 'admin_login',
+        action: 'login_failed',
+        metadata: {
+          attemptedUsername: email,
+          deviceId: navigator.userAgent,
+          timestamp: new Date().toISOString()
+        }
+      });
       setError('Invalid credentials');
     }
     setLoading(false);
